@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fitness 80 → 70</title>
+<meta name="theme-color" content="#141619">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fitness">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<script src="app.js" data-base="./"></script>
+<style>
+:root{color-scheme:dark;--bg:#141619;--panel:#1d2024;--panel2:#24282d;--line:#30353b;--ink:#f2efe8;--mute:#a7acb2;--work:#f5c400;--ok:#34b873;--warn:#ff8a5c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.wrap{max-width:640px;margin:0 auto;display:grid;gap:16px}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:44px}h2{font-size:26px}
+.sub{color:var(--mute);margin:6px 0 0}
+a.tile{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--ink);text-decoration:none;min-height:96px}
+a.tile:hover,a.tile:focus-visible{border-color:var(--work);outline:none}
+.ic{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font:700 28px "Barlow Condensed",sans-serif;color:#121314}
+.tile b{font:700 26px/1.1 "Barlow Condensed",sans-serif;display:block}
+.tile>span>span{color:var(--mute);font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+button,label.btn{font:600 16px Barlow,sans-serif;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0 14px;text-align:center}
+button.pri{background:var(--work);color:#121314;border:0}
+#msg{margin:10px 0 0;font-size:15px;color:var(--mute)}
+#msg.ok{color:var(--ok)}#msg.err{color:var(--warn)}
+.foot{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <header>
+  <h1>Fitness 80 → 70</h1>
+  <p class="sub">Training und Tagesziel an einem Ort. Funktioniert auch offline.</p>
+ </header>
+
+ <a class="tile" href="coach/">
+  <span class="ic" style="background:var(--work)">KB</span>
+  <span><b>Kettlebell Coach</b><span>Intervall-Player, Kettlebell- und Calisthenics-Plan, Monatsauswertung</span></span>
+ </a>
+ <a class="tile" href="tagesziel/">
+  <span class="ic" style="background:#43b77d">79</span>
+  <span><b>Tagesziel 79 → 70</b><span>Kalorien, Protein, Gewicht, Schritte und Checkliste pro Tag</span></span>
+ </a>
+
+ <section class="card">
+  <h2>Datensicherung</h2>
+  <p class="sub">Deine Einträge liegen nur auf diesem Gerät im Browser-Speicher. Lade regelmäßig eine Sicherung herunter, zum Beispiel einmal pro Woche. Damit kannst du die Daten auch auf ein neues Handy übertragen.</p>
+  <div class="row">
+   <button class="pri" id="exp">Sicherung herunterladen</button>
+   <label class="btn" for="imp">Sicherung laden</label>
+  </div>
+  <input type="file" id="imp" accept="application/json,.json" hidden>
+  <p id="msg"></p>
+  <p class="foot" id="last"></p>
+ </section>
+
+ <p class="foot">Installieren: iPhone in Safari über Teilen → „Zum Home-Bildschirm“. Android in Chrome über das Menü → „App installieren“.</p>
+</main>
+
+<script>
+(function(){
+ const PREFIX=['kbc_','tz-'];
+ const $=id=>document.getElementById(id);
+ const msg=(t,c)=>{$('msg').textContent=t;$('msg').className=c||'';};
+ const keys=()=>Object.keys(localStorage).filter(k=>PREFIX.some(p=>k.startsWith(p)));
+ const showLast=()=>{const d=localStorage.getItem('fit-lastbackup');$('last').textContent=d?'Letzte Sicherung: '+new Date(d).toLocaleDateString('de-AT',{day:'numeric',month:'long',year:'numeric'}):'Noch keine Sicherung heruntergeladen.';};
+ $('exp').addEventListener('click',()=>{
+  const data={};keys().forEach(k=>data[k]=localStorage.getItem(k));
+  if(!Object.keys(data).length){msg('Noch keine Einträge vorhanden.','err');return;}
+  const blob=new Blob([JSON.stringify({app:'fitness-80-70',version:1,exported:new Date().toISOString(),data},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='fitness-sicherung-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+  localStorage.setItem('fit-lastbackup',new Date().toISOString());showLast();
+  msg('Sicherung erstellt: '+Object.keys(data).length+' Datenbereiche.','ok');
+ });
+ $('imp').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+   const j=JSON.parse(await f.text());
+   if(!j||j.app!=='fitness-80-70'||typeof j.data!=='object')throw new Error('Keine Sicherung dieser App.');
+   const ks=Object.keys(j.data).filter(k=>PREFIX.some(p=>k.startsWith(p)));
+   if(!ks.length)throw new Error('Die Datei enthält keine Einträge.');
+   if(!confirm('Sicherung vom '+new Date(j.exported).toLocaleDateString('de-AT')+' laden? Die aktuellen Einträge auf diesem Gerät werden ersetzt.'))return;
+   keys().forEach(k=>localStorage.removeItem(k));
+   ks.forEach(k=>localStorage.setItem(k,String(j.data[k])));
+   msg('Sicherung geladen. Öffne die Apps neu, um die Daten zu sehen.','ok');
+  }catch(err){msg('Laden fehlgeschlagen: '+err.message,'err');}
+ });
+ showLast();
+})();
+</script>
+</body>
+</html>

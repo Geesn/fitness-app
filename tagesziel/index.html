@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagesziel 79 → 70</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sachlich-motivierend, wie ein Trainingslogbuch am Kühlschrank
+   IDEA: die Tageskarte eines Kettlebell-Logbuchs – ein Blatt pro Tag
+   PICTURE: großer Tagesring (Erfüllungsgrad) neben Kalorien- und Makroziel
+   COLOUR/TYPE: weiß, Blattgrün dominant, Tomatenrot als Akzent; Barlow Condensed + Barlow
+   LAYOUT: Kopf mit Datumsnavigation, Ring+Ziele, Eingaben, Training, Checkliste, Kurve, Zeitlinie */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1512);--ink:light-dark(#14171c,#eef2ee);--g:light-dark(#1f7a4d,#43b77d);--g2:light-dark(#e6f2eb,#17271f);--t:light-dark(#d9432a,#ff6b4f);--mu:light-dark(#5b645f,#9aa59f);--ln:light-dark(#dfe6e1,#25302a);--cd:light-dark(#f4f8f5,#151e19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,44px);text-wrap:balance}h2{font-size:26px;margin-bottom:12px}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.top{background:var(--g);color:#fff;max-width:none}.top>div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.top p{margin:4px 0 0;opacity:.85}
+.nav{display:flex;gap:8px;align-items:center}
+button,input{font:inherit;font-size:16px}
+.nav button{min-height:44px;min-width:44px;border:1.5px solid #ffffff88;background:transparent;color:#fff;border-radius:10px;padding:0 14px;cursor:pointer}
+.nav button:focus-visible,input:focus-visible,label.ck:focus-within{outline:3px solid var(--t);outline-offset:2px}
+.nav .d{font-weight:600;min-width:9.5em;text-align:center}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.ring{position:relative;aspect-ratio:1;max-width:300px;width:100%}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .big{font-size:clamp(54px,9vw,76px)}.ring small{color:var(--mu)}
+.kc{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}.kc .big{font-size:clamp(44px,7vw,60px);color:var(--g)}
+.ph{color:var(--mu);font-weight:600}
+.mac{display:grid;gap:10px;margin:16px 0}
+.mr{display:grid;grid-template-columns:7em minmax(0,1fr) 6.5em;gap:10px;align-items:center}
+.bar{height:12px;border-radius:6px;background:var(--g2);overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:6px;transition:width .4s}
+.bar.t i{background:var(--t)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--mu)}.stats b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--cd);border-radius:16px;padding:20px}
+.inp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.inp label{display:grid;gap:4px;font-weight:600;font-size:14px;color:var(--mu)}
+.inp input{min-height:48px;border:1.5px solid var(--ln);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
+.tsel{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-top:16px}.tsel .lab{width:100%;font-weight:600;font-size:14px;color:var(--mu)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{min-height:48px;padding:0 16px;border:1.5px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}.seg button:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.mins{display:grid;gap:4px;font-weight:600;font-size:14px;color:var(--mu);width:9em}.mins input{min-height:48px;border:1.5px solid var(--ln);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
+.wk{margin-top:12px;font-weight:600}
+.mh{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:8px}.mh h2{margin:0}
+.meal td:not(:first-child),.meal th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.meal input{min-height:44px;width:6.5em;border:1.5px solid var(--ln);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--ink);text-align:right}.meal input:focus-visible{outline:3px solid var(--t);outline-offset:1px}
+.fe{background:var(--bg);border-radius:10px;padding:12px 14px;margin:4px 0 0 44px;font-size:15px}.fe ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}.fe li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ln);padding-bottom:3px}.fe p{margin:6px 0 0;color:var(--mu)}
+@media(max-width:600px){.fe{margin-left:0}}
+.meal tr.sum td{font-weight:600;border-bottom:0}
+.tr .big{font-size:30px;color:var(--g)}.tr ul{margin:10px 0 0;padding-left:1.1em}.tag{display:inline-block;background:var(--t);color:#fff;border-radius:6px;padding:1px 8px;font-size:14px;font-weight:600;margin-top:10px}
+.cl{display:grid;gap:6px}
+label.ck{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border-radius:10px;cursor:pointer}
+label.ck:hover{background:var(--g2)}label.ck input{width:22px;height:22px;accent-color:var(--g);flex:none}
+label.ck.on span{text-decoration:line-through;color:var(--mu)}
+.auto{display:flex;gap:12px;align-items:center;min-height:40px;padding:4px 10px}.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--ln);flex:none;display:grid;place-items:center;color:#fff;font-size:14px}.dot.on{background:var(--g);border-color:var(--g)}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mu);font-size:14px;margin-top:8px}.lg i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.tl{display:grid;gap:6px}
+.tl div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5em;gap:10px;padding:10px 12px;border-radius:10px;border-left:4px solid var(--ln)}
+.tl div.now{background:var(--g2);border-color:var(--g);font-weight:600}.tl div.past{color:var(--mu)}
+.hint{border-left:4px solid var(--t);padding:10px 14px;background:var(--cd);border-radius:0 10px 10px 0;margin-top:14px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ln);vertical-align:top}
+.foot{color:var(--mu);font-size:14px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.ring{max-width:240px;margin:0 auto}}
+@media(max-width:600px){.mr{grid-template-columns:5.5em minmax(0,1fr) 5.5em}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.tl div{grid-template-columns:4.5em minmax(0,1fr)}.tl div span:last-child{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<meta name="theme-color" content="#141619">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" href="../icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tagesziel">
+<script src="../app.js" data-base="../" data-back="../"></script>
+</head>
+<body>
+<header class="band top"><div>
+  <div><h1>Tagesziel: 79 → 70 kg</h1><p id="sub">Vegan · Kettlebell · Ziel Anfang Mai 2027</p></div>
+  <div class="nav"><button id="prev" aria-label="Vorheriger Tag">‹</button><span class="d" id="dlabel"></span><button id="next" aria-label="Nächster Tag">›</button><button id="today">Heute</button></div>
+</div></header>
+
+<main>
+<section class="band hero">
+  <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--g2)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 999"/></svg>
+    <div class="in"><span class="big" id="pct">0 %</span><small id="pctl">der Tagesziele</small></div></div>
+  <div>
+    <div class="ph" id="phase"></div>
+    <div class="kc"><span class="big" id="kcal"></span><span id="kcalnote"></span></div>
+    <div class="mac" id="mac"></div>
+    <div class="stats" id="stats"></div>
+    <div id="hint"></div>
+  </div>
+</section>
+
+<section class="band"><div class="card"><div class="mh"><h2>Kalorien pro Mahlzeit</h2><div class="seg" id="ms"><button type="button" data-n="1" aria-pressed="false">1 Mahlzeit</button><button type="button" data-n="2" aria-pressed="false">2 Mahlzeiten</button><button type="button" data-n="3" aria-pressed="false">3 Mahlzeiten</button></div></div>
+<table class="stack meal"><thead><tr><th>Mahlzeit</th><th>Ziel</th><th>Gegessen (kcal)</th><th>Differenz</th><th>Protein</th><th>Fett</th><th>Kohlenhydr.</th></tr></thead><tbody id="meals"></tbody></table><p class="foot" id="mnote"></p></div></section>
+
+<section class="band grid">
+  <div class="card"><h2>Heute eintragen</h2>
+    <div class="inp">
+      <label>Gewicht (kg, morgens)<input id="w" inputmode="decimal" placeholder="z. B. 78,6"></label>
+      <label>Kalorien (kcal)<input id="k" inputmode="numeric" placeholder="z. B. 2050"></label>
+      <label>Protein (g)<input id="p" inputmode="numeric" placeholder="z. B. 140"></label>
+      <label>Schritte<input id="s" inputmode="numeric" placeholder="z. B. 9000"></label>
+    </div>
+    <div class="tsel"><span class="lab">Training gemacht</span>
+      <div class="seg" id="seg"><button type="button" data-t="kb" aria-pressed="false">KB-Training</button><button type="button" data-t="hiit" aria-pressed="false">Calisthenics</button></div>
+      <label class="mins">Dauer (min)<input id="m" inputmode="numeric" placeholder="z. B. 40"></label>
+    </div>
+    <p class="foot" id="store">Speicher wird verbunden …</p>
+  </div>
+  <div class="card tr" id="train"></div>
+</section>
+
+<section class="band grid">
+  <div class="card"><h2>Checkliste</h2><div class="cl" id="auto"></div><div class="cl" id="cl"></div></div>
+  <div class="card"><h2>Gewichtskurve</h2><div class="fig" id="fig"><svg id="chart"></svg></div>
+    <div class="lg"><span><i style="background:var(--mu)"></i>Plan</span><span><i style="background:var(--g)"></i>Ø 7 Tage</span><span><i style="background:var(--t);height:8px;width:8px;border-radius:50%"></i>Tageswert</span></div></div>
+</section>
+
+<section class="band grid">
+  <div><h2>Zeitlinie</h2><div class="tl" id="tl"></div></div>
+  <div><h2>Mikronährstoffe (Tag, Mann 25–50)</h2>
+    <table class="stack"><thead><tr><th>Nährstoff</th><th>Ziel</th><th>Quelle</th></tr></thead><tbody id="micro"></tbody></table>
+    <p class="foot">Blutbild ca. März 2027 (Woche 12–14): B12/Holo-TC, Ferritin, Vitamin D, Zink, TSH. Richtwerte nach D-A-CH; Kalorien sind Schätzungen – die Waage entscheidet.</p>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const DAY=864e5,START=new Date(2026,10,30);
+const PH=[[1,5,'Phase 1 – Basis','Technik, Wdh. pro Woche +1'],[6,6,'Deload','Volumen −40 %'],[7,11,'Phase 2 – Aufbau','+4 kg bei Squat/Deadlift/Row, EMOM 12 min, Einheit D'],[12,12,'Deload + Diätpause','Volumen −40 %, Erhaltungskalorien, 100-Swings-Test'],[13,17,'Phase 3 – Verdichtung','Metcon 6 Runden, Tabata 3 Blöcke, Press steigern'],[18,18,'Deload + Tests','Volumen −40 %, Test'],[19,22,'Schlussblock','Plan fortführen, Gewichte halten/steigern'],[23,999,'Erhaltung','+100–150 kcal pro Woche bis ~2.350']];
+const TGT=[[0,79],[2,77.8],[5,76.8],[6,76.4],[11,74],[12,74],[17,71.8],[18,71.5],[22,70],[30,70]];
+const MAC={2050:[140,60,235],1950:[140,55,220],1850:[135,55,200],2400:[130,70,310],2350:[128,68,295]};
+const TR={1:['A – Unterkörper + EMOM',['Goblet Squat 4×8','KB Deadlift 4×10','Reverse Lunge 3×8/Bein','EMOM 10 min: 15 Swings / 10 Goblet Squats']],2:['Gehen 45 min',['Lockeres Tempo, Schritte sammeln']],3:['B – Oberkörper + Tabata',['Einarmiger Overhead Press 4×6–8/Seite','Einarmige Row 4×10/Seite','Floor Press 3×10/Seite','Tabata 2×4 min: Swings ↔ Push-ups, High Pulls ↔ Mountain Climbers']],4:['Gehen 45 min oder frei',['Regeneration, 8.000+ Schritte']],5:['C – Ganzkörper-Metcon',['5 Runden 40/20: Swing, Thruster, Row, Reverse Lunge, Plank Pull-Through','Abschluss: 100 Swings auf Zeit']],6:['Frei',['Spaziergang, Schritte']],0:['Frei',['Erholung, Wochenplanung, Einkauf']]};
+const D_SAT=['D – Ganzkörper leicht (optional)',['3 Runden: 10 Goblet Squats, 10 Rows/Seite, 10 Push-ups, 20 Swings, 30 s Suitcase Carry/Seite']];
+const CK=[['b12','Vitamin B12 (1.000 µg)',d=>[1,3,5].includes(d.getDay())],['sleep','7–8 h Schlaf'],['eisen','Eisen (Ziel 11 mg): eisenreich essen + Vitamin C dazu']];
+const FE=[['Linsen, 80 g roh','~6 mg'],['Tofu, 200 g','~4–5 mg'],['Kichererbsen, 200 g gekocht','~4 mg'],['Hirse, 60 g roh','~4 mg'],['Kürbiskerne, 30 g','~2,5 mg'],['Haferflocken, 50 g','~2 mg'],['Quinoa, 60 g roh','~2,5 mg'],['Tempeh, 100 g','~2,5 mg']];
+const MIC=[['Vitamin B12','4 µg','Supplement – Pflicht'],['Vitamin D','20 µg (800 IE)','Supplement Okt.–März'],['Jod','150 µg','Jodsalz + jodierter Sojadrink/Supplement'],['Zink','16 mg','Kürbiskerne, Hafer, Linsen, Tofu'],['Eisen','11 mg','Hülsenfrüchte, Tofu + Vitamin C'],['Calcium','1.000 mg','Ca-Sojadrink, Calcium-Tofu'],['Omega-3','ALA 1,5 g · EPA/DHA 250–500 mg','Leinsamen + Algenöl'],['Selen','70 µg','1–2 Paranüsse'],['Magnesium','350 mg','Vollkorn, Hülsenfrüchte, Nüsse'],['Kalium','4.000 mg','Gemüse, Kartoffeln, Bananen'],['Folat','300 µg','Grüngemüse, Hülsenfrüchte'],['Vitamin C','110 mg','Paprika, Beeren, Zitrus'],['Ballaststoffe','35–45 g','Hafer, Hülsenfrüchte, Gemüse']];
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pk=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const idx=d=>Math.round((d-START)/DAY);
+const wk=d=>Math.max(1,Math.floor(idx(d)/7)+1);
+const fmt=(n,f=1)=>n==null?'–':n.toLocaleString('de-AT',{maximumFractionDigits:f});
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:null};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const phase=w=>PH.find(p=>w>=p[0]&&w<=p[1]);
+const target=i=>{const x=i/7;for(let j=1;j<TGT.length;j++){const[a,ya]=TGT[j-1],[b,yb]=TGT[j];if(x<=b)return ya+(yb-ya)*Math.max(0,(x-a)/(b-a))}return 70};
+
+let data={},cur=new Date();cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate());
+let col=null,chain=Promise.resolve(),tmr={};
+try{data=JSON.parse(localStorage.getItem('tz-data')||'{}')||{}}catch(e){}
+const day=k=>data[k]||{c:{}};
+const avg7=d=>{let s=0,n=0;for(let i=0;i<7;i++){const v=num(day(key(new Date(d.getFullYear(),d.getMonth(),d.getDate()-i))).w);if(v!=null){s+=v;n++}}return n?s/n:null};
+const holiday=d=>(d.getMonth()===11&&d.getDate()>=24)||(d.getMonth()===0&&d.getDate()===1);
+function kcalFor(d){const w=wk(d),a=avg7(d);if(w===12)return 2400;if(w>=23)return 2350;if(a!=null)return a>75?2050:a>72?1950:1850;return w<=6?2050:w<=17?1950:1850}
+
+function save(k){
+  const o=JSON.parse(JSON.stringify(day(k)));data[k]=o;
+  try{localStorage.setItem('tz-data',JSON.stringify(data))}catch(e){}
+  if(col)chain=chain.then(()=>col.doc(k).set(o)).catch(e=>{$('store').textContent='Speichern im Konto fehlgeschlagen ('+(e&&e.code||'Fehler')+') – lokal gesichert.'});
+}
+
+function render(){
+  const k=key(cur),d=day(k),w=wk(cur),ph=phase(w),kc=kcalFor(cur),m=MAC[kc],i=idx(cur);
+  const isToday=k===key(new Date());
+  $('dlabel').textContent=cur.toLocaleDateString('de-AT',{weekday:'short',day:'numeric',month:'short'});
+  $('today').style.visibility=isToday?'hidden':'visible';
+  $('phase').textContent='Woche '+w+(w<=22?' von 22':'')+' · '+ph[2];
+  $('kcal').textContent=fmt(kc,0)+' kcal';
+  $('kcalnote').textContent=holiday(cur)?'Feiertag: Erhaltung (~2.400) ist ok':w===12?'Diätpause':'Tagesziel';
+  const pe=num(d.p),ke=kOf(d);
+  const rows=[['Protein',pe,m[0],'g'],['Kalorien',ke,kc,'kcal'],['Fett',null,m[1],'g'],['Kohlenhydr.',null,m[2],'g']];
+  $('mac').innerHTML=rows.map(r=>{const has=r[1]!=null,p=has?Math.min(100,r[1]/r[2]*100):100,over=has&&r[3]==='kcal'&&r[1]>r[2]+100;
+    return `<div class="mr"><span>${r[0]}</span><div class="bar${over?' t':''}"><i style="width:${p}%;${has?'':'opacity:.35'}"></i></div><span class="num">${has?fmt(r[1],0)+' / ':''}${fmt(r[2],0)} ${r[3]}</span></div>`}).join('');
+  const a=avg7(cur),t=target(i),prev=avg7(new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()-7));
+  const tr=a!=null&&prev!=null?a-prev:null;
+  $('stats').innerHTML=`<span>Ø 7 Tage <b>${fmt(a)} kg</b></span><span>Plan <b>${fmt(t)} kg</b></span><span>Trend <b>${tr==null?'–':(tr>0?'+':'')+fmt(tr)+' kg/Wo'}</b></span><span>Serie <b>${streak()} Tage</b></span>`;
+  let h='';
+  if(tr!=null&&w!==12&&!holiday(cur)){if(tr>-0.3)h='Weniger als 0,3 kg/Woche: Hält das 2 Wochen an, zuerst Tracking prüfen, dann −150 kcal oder +2.000 Schritte/Tag.';else if(tr<-0.8)h='Mehr als 0,8 kg/Woche: Hält das 2 Wochen an, +150 kcal.'}
+  $('hint').innerHTML=h?`<div class="hint">${h}</div>`:'';
+  for(const b of $('seg').children)b.setAttribute('aria-pressed',String(tdone(d).includes(b.dataset.t)));
+  for(const[id,f]of[['w','w'],['k','k'],['p','p'],['s','s'],['m','m']]){const el=$(id);if(document.activeElement!==el)el.value=d[f]!=null?String(d[f]).replace('.',','):''}
+  const ms=mSum(d);$('k').readOnly=ms!=null;if(ms!=null)$('k').value=String(ms);$('k').title=ms!=null?'Summe der Mahlzeiten':'';
+  let t2=TR[cur.getDay()];if(cur.getDay()===6&&w>=7&&w<=22)t2=D_SAT;
+  const dl=/Deload/.test(ph[2]);
+  $('train').innerHTML=`<h2>Training heute</h2><div class="big">${t2[0]}</div><ul>${t2[1].map(x=>`<li>${x}</li>`).join('')}</ul><div class="tag">${ph[2]}: ${ph[3]}</div><p class="foot">${dl?'Deload-Woche: Sätze reduzieren, Technik sauber.':'Alle Sätze sauber geschafft → nächste Woche steigern.'} Täglich 8.000–10.000 Schritte.</p><div class="wk">Diese Woche: ${weekSum()}</div>`;
+  renderMeals(kc,m);
+  const au=autos(d,kc,m,cur);
+  $('auto').innerHTML=au.map(x=>`<div class="auto"><span class="dot${x[1]?' on':''}">${x[1]?'✓':''}</span><span>${x[0]}</span></div>`).join('');
+  const list=CK.filter(c=>!c[2]||c[2](cur));
+  $('cl').innerHTML=list.map(c=>{const on=!!(d.c&&d.c[c[0]]);return `<label class="ck${on?' on':''}"><input type="checkbox" data-id="${c[0]}"${on?' checked':''}><span>${c[1]}</span></label>`}).join('');
+  $('cl').insertAdjacentHTML('beforeend',`<div class="fe"><b>Eisenquellen (ca. pro Portion)</b><ul>${FE.map(f=>`<li><span>${f[0]}</span><span class="num">${f[1]}</span></li>`).join('')}</ul><p>Dazu Vitamin C (Paprika, Zitrusfrüchte, Beeren, Brokkoli) – verbessert die Aufnahme deutlich. Kaffee/Schwarztee erst 1 h nach der Mahlzeit.</p></div>`);
+  const sc=score(cur);$('pct').textContent=Math.round(sc*100)+' %';
+  $('arc').setAttribute('stroke-dasharray',(sc*326.7).toFixed(1)+' 999');
+  $('pctl').textContent=isToday?'der Tagesziele heute':'der Tagesziele';
+  $('tl').innerHTML=PH.map(p=>{const s=new Date(START.getTime()+(p[0]-1)*7*DAY),e=p[1]>200?null:new Date(START.getTime()+(p[1]*7-1)*DAY);const c=w>=p[0]&&w<=p[1]?'now':w>p[1]?'past':'';
+    const tk=p[1]>200?70:TGT.find(x=>x[0]>=p[1])[1];
+    return `<div class="${c}"><span>W ${p[0]}${p[1]>200?'+':p[1]!==p[0]?'–'+p[1]:''}</span><span>${p[2]}<br><small>${s.toLocaleDateString('de-AT',{day:'numeric',month:'short'})}${e?' – '+e.toLocaleDateString('de-AT',{day:'numeric',month:'short'}):' –'}</small></span><span class="num">~${fmt(tk)} kg</span></div>`}).join('');
+  draw();
+}
+const TN={kb:'KB-Training',hiit:'Calisthenics'};
+const tdone=d=>Array.isArray(d.t)?d.t.filter(x=>TN[x]):[];
+function autos(d,kc,m,dt){const pe=num(d.p),ke=kOf(d),st=num(d.s),r=[['Gewicht eingetragen',num(d.w)!=null],[`Protein ≥ ${m[0]} g`,pe!=null&&pe>=m[0]-5],[`Kalorien ${fmt(kc-100,0)}–${fmt(kc+100,0)} kcal`,ke!=null&&Math.abs(ke-kc)<=100],['8.000+ Schritte',st!=null&&st>=8000]];const t=tdone(d);if([1,3,5].includes(dt.getDay())||t.length)r.push([t.length?'Training: '+t.map(x=>TN[x]).join(' + ')+(num(d.m)!=null?' ('+fmt(num(d.m),0)+' min)':''):'Training eingetragen',t.length>0]);return r}
+const SPL={1:[['Eine Mahlzeit',1]],2:[['Mahlzeit 1',.45],['Mahlzeit 2',.55]],3:[['Frühstück',.30],['Mittag (inkl. Shake/Snack)',.35],['Abend',.35]]};
+let meals=3;try{const v=+localStorage.getItem('tz-meals');if(SPL[v])meals=v}catch(e){}
+const mk=d=>Array.isArray(d.mk)?d.mk.slice(0,meals).map(num):[];
+const mSum=d=>{const v=mk(d).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0):null};
+const kOf=d=>{const s=mSum(d);return s!=null?s:num(d.k)};
+const split=(tot,sh)=>{let r=0;return sh.map((s,i)=>{const v=i===sh.length-1?tot-r:Math.round(tot*s[1]);r+=v;return v})};
+function renderMeals(kc,m){const sh=SPL[meals],cols=[kc,...m].map(t=>split(t,sh)),d=day(key(cur)),e=mk(d),ae=document.activeElement,fi=ae&&ae.dataset&&ae.dataset.mi!=null?+ae.dataset.mi:-1,ss=mSum(d);
+  for(const b of $('ms').children)b.setAttribute('aria-pressed',String(+b.dataset.n===meals));
+  $('meals').innerHTML=sh.map((s,i)=>`<tr><td>${s[0]}</td><td>${fmt(cols[0][i],0)} kcal</td><td><input class="mi" data-mi="${i}" inputmode="numeric" aria-label="${s[0]} gegessen in kcal" value="${e[i]!=null?e[i]:''}" placeholder="–"></td><td>${dif(e[i],cols[0][i])}</td><td>${cols[1][i]} g</td><td>${cols[2][i]} g</td><td>${cols[3][i]} g</td></tr>`).join('')+`<tr class="sum"><td>Tag gesamt</td><td>${fmt(kc,0)} kcal</td><td class="num">${ss!=null?fmt(ss,0)+' kcal':'–'}</td><td>${dif(ss,kc)}</td><td>${m[0]} g</td><td>${m[1]} g</td><td>${m[2]} g</td></tr>`;
+  if(fi>=0){const n=$('meals').querySelector(`input[data-mi="${fi}"]`);if(n){n.focus();const l=n.value.length;try{n.setSelectionRange(l,l)}catch(x){}}}
+  $('mnote').textContent=meals===1?'Achtung: '+m[0]+' g Protein in einer Mahlzeit sind vegan sehr viel Volumen. Besser zusätzlich einen Protein-Shake einplanen.':meals===2?'Tipp: Ein Protein-Shake zwischen den Mahlzeiten verteilt das Protein besser.':'Snack oder Shake zählt zum Mittag. Werte passen sich automatisch an Phase und Gewicht an.'}
+function dif(v,t){if(v==null)return '–';const x=v-t;return `<span style="color:${x>50?'var(--t)':'var(--g)'}">${x>0?'+':''}${fmt(x,0)}</span>`}
+function weekSum(){const mon=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()-((cur.getDay()+6)%7));const c={kb:0,hiit:0};let mins=0;for(let i=0;i<7;i++){const d=day(key(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i)));for(const x of tdone(d))c[x]++;mins+=num(d.m)||0}return c.kb+'× KB-Training · '+c.hiit+'× Calisthenics'+(mins?' · '+fmt(mins,0)+' min':'')+' (Plan: 3 Einheiten)'}
+function score(dt){const d=day(key(dt)),kc=kcalFor(dt),list=CK.filter(c=>!c[2]||c[2](dt)),au=autos(d,kc,MAC[kc],dt);const done=au.filter(x=>x[1]).length+list.filter(c=>d.c&&d.c[c[0]]).length;return done/(au.length+list.length)}
+function streak(){let n=0,d=new Date(cur);if(score(d)<.8)d.setDate(d.getDate()-1);while(score(d)>=.8&&n<400){n++;d.setDate(d.getDate()-1)}return n}
+
+const svg=$('chart');
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const L=W<520?30:40,R=10,T=10,B=26,x0=0,x1=24*7,y0=68.5,y1=79.5;
+  const X=i=>L+(i-x0)/(x1-x0)*(W-L-R),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+  let s='';
+  for(let v=70;v<=79;v+=(W<520?3:1)){s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mu)">${v}</text>`}
+  const mon=[[1,'Dez'],[32,'Jän'],[63,'Feb'],[91,'Mär'],[122,'Apr'],[152,'Mai']];
+  for(const[i,l]of mon)s+=`<text x="${X(i)}" y="${H-6}" font-size="12" fill="var(--mu)" text-anchor="middle">${l}</text>`;
+  let tp='';for(let i=0;i<=x1;i+=7)tp+=(tp?'L':'M')+X(i)+','+Y(target(i));
+  s+=`<path d="${tp}" fill="none" stroke="var(--mu)" stroke-width="2" stroke-dasharray="5 5"/>`;
+  let ap='';
+  for(let i=0;i<=x1;i++){const dt=new Date(START.getFullYear(),START.getMonth(),START.getDate()+i),v=num(day(key(dt)).w);
+    if(v!=null){s+=`<circle cx="${X(i)}" cy="${Y(Math.min(y1,Math.max(y0,v)))}" r="3" fill="var(--t)" opacity=".7"/>`;const a=avg7(dt);ap+=(ap?'L':'M')+X(i)+','+Y(a)}}
+  if(ap)s+=`<path d="${ap}" fill="none" stroke="var(--g)" stroke-width="3" stroke-linejoin="round"/>`;
+  const ci=idx(cur);if(ci>=0&&ci<=x1)s+=`<line x1="${X(ci)}" x2="${X(ci)}" y1="${T}" y2="${H-B}" stroke="var(--g)" stroke-width="1" opacity=".5"/>`;
+  svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe($('fig'));
+
+$('micro').innerHTML=MIC.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+const shift=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);render()};
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
+$('today').onclick=()=>{const n=new Date();cur=new Date(n.getFullYear(),n.getMonth(),n.getDate());render()};
+$('meals').addEventListener('input',e=>{const i=e.target.dataset.mi;if(i==null)return;const k=key(cur),d=day(k),a=Array.isArray(d.mk)?d.mk.slice():[];const v=num(e.target.value);a[+i]=v;while(a.length&&a[a.length-1]==null)a.pop();d.mk=a;data[k]=d;clearTimeout(tmr.mk);tmr.mk=setTimeout(()=>{save(k);render()},700)});
+$('ms').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;meals=+b.dataset.n;try{localStorage.setItem('tz-meals',String(meals))}catch(x){}render()});
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;const k=key(cur),d=day(k),t=new Set(tdone(d));t.has(b.dataset.t)?t.delete(b.dataset.t):t.add(b.dataset.t);d.t=[...t];data[k]=d;save(k);render()});
+for(const id of['w','k','p','s','m'])$(id).addEventListener('input',e=>{const k=key(cur),d=day(k);const v=num(e.target.value);if(v==null)delete d[id];else d[id]=v;data[k]=d;clearTimeout(tmr[id]);tmr[id]=setTimeout(()=>{save(k);render()},700)});
+$('cl').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;const k=key(cur),d=day(k);d.c=Object.assign({},d.c);if(e.target.checked)d.c[id]=true;else delete d.c[id];data[k]=d;save(k);render()});
+
+render();
+$('store').textContent='Gespeichert nur in diesem Browser.';
+(async()=>{
+  if(!window.claude||!claude.use)return;
+  const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(!db||!user)return;
+  const uid=await user.id();if(!uid)return;
+  col=db.collection('data/users/'+uid);
+  const to=setTimeout(()=>{$('store').textContent='Konto-Speicher noch nicht erreichbar – Einträge sind lokal gesichert.'},10000);
+  let first=true;
+  col.onSnapshot(s=>{
+    if(!s.metadata.fromCache)clearTimeout(to);
+    const seen={};
+    for(const doc of s.docs){if(!/^\d{4}-\d\d-\d\d$/.test(doc.id))continue;seen[doc.id]=1;data[doc.id]=JSON.parse(JSON.stringify(doc.data()||{}))}
+    if(first&&!s.metadata.fromCache){first=false;for(const k of Object.keys(data))if(!seen[k])save(k)}
+    try{localStorage.setItem('tz-data',JSON.stringify(data))}catch(e){}
+    $('store').textContent='Gespeichert in deinem Konto – auf allen Geräten gleich, nur für dich sichtbar.';
+    render();
+  },e=>{clearTimeout(to);col=null;$('store').textContent='Konto-Speicher nicht verfügbar – Einträge bleiben in diesem Browser.'});
+})();
+}
+</script>
+</body>
+</html>
